@@ -1,0 +1,7 @@
+WDI releases (lastupdated): investment 2026-12-16, population 2026-12-16
+s (mean gross capital formation, % of GDP / 100, 2000-2013) = 0.21306
+n from WDI (geometric average, 2000-2013) = 0.00905; printed n = 0.009
+route solow_pre: kappa = K/(L+P) = 8.1635; P/(L+P) = 0.18791; labor share decline = 13.153 points
+route solow_sm: kappa = K/(L+P) = 4.9044; P/(L+P) = 0.11289; labor share decline = 7.902 points
+MAIN (route solow_pre): labor share decline = 13.153 points; paper: around 5.5
+Sensitivity: decline in points by kappa = K/(L+P): 1: 1.61, 2: 3.22, 3: 4.83, 4: 6.45, 5: 8.06, 6: 9.67, 8: 12.89

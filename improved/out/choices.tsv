@@ -1,0 +1,10 @@
+choice	option_chosen	place_in_paper	why
+kappa_route (K/(L+P), needed to go from the robot share of capital to equation 9)	solow_pre: Solow steady state before automation, (s/(n+delta))^(1/(1-alpha))	not in the paper (Section 3, page 7, gives only the robot share of capital)	the paper's own base model and parameters; chosen before any result; level stays 4 whatever it gives
+side route	solow_sm: same with s*sm, sm = 0.7	Section 3, page 6 (sm)	shows the effect of the split of investment
+s	mean of WDI NE.GDI.TOTL.ZS, US, 2000 to 2013, divided by 100	Section 3, page 6	the paper says average gross domestic investment rate; value not printed
+n	printed 0.009 in the routes; WDI SP.POP.GROW geometric average 2000 to 2013 as a check	Section 3, pages 6 and 7	printed value used; data step checked against it
+WDI release	current (lastupdated 2026-12-16)	Section 3, World Bank (2015)	the 2015 release is not served by the API
+labor share before automation	1 - alpha (P = 0)	Section 3, page 7: robot share close to zero in the early 1970s	printed assumption
+theta	0.0225 as printed	Section 3, page 7, from Graetz and Michaels (2015)	input as printed
+reading of the printed robot share (added at the second check)	P/(K+P): robots over traditional plus automation capital	Section 3, page 7: "the fraction of industrial robots to the total capital stock"	the total stock includes robots; reading it as P/K (0.0230) moves the decline by about 2 percent
+kappa as K/(L+P), not K/L (added at the second check)	K/(L+P), the ratio of equation (4) and of the wage in equation (2)	Section 2, equations (2) and (4)	with K/L at the same steady state value the decline is about 11.1 points; P is zero before automation, so the steady state value is the same either way, the difference is in how it is carried to 2007

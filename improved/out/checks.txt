@@ -1,0 +1,4 @@
+n: WDI geometric average 2000-2013 vs printed: ours 0.0090, paper 0.009 (Section 3, page 7): passed
+MAIN: labor share decline in points, route solow_pre, vs printed: ours 13.1534, paper 5.5 (Section 3, page 7, and Section 4): failed
+side: labor share decline in points, route solow_sm, vs printed: ours 7.9022, paper 5.5 (Section 3, page 7, and Section 4): failed
+DIAGNOSTIC ONLY, backward-solved, never a setting: K/(L+P) that would give the printed decline = 3.413; main route gives 8.163

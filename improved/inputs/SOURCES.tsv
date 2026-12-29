@@ -1,0 +1,3 @@
+file	public_address	date	sha256	note
+wdi_USA_NE.GDI.TOTL.ZS.json	https://api.worldbank.org/v2/country/USA/indicator/NE.GDI.TOTL.ZS?format=json&date=1960:2013&per_page=100	2026-12-28	7dcbf8430865e6aed438c8b5668aafce51b67fcc092a1c2633229bb04d343b9c	World Bank WDI (source 2), current release, lastupdated 2026-12-16; units percent; the paper used the 2015 release
+wdi_USA_SP.POP.GROW.json	https://api.worldbank.org/v2/country/USA/indicator/SP.POP.GROW?format=json&date=1960:2013&per_page=100	2026-12-28	d5f29688a26752ed09676ee7d7f924a83016a8dd3acffc4e6fa472d412d3a3ed	World Bank WDI (source 2), current release, lastupdated 2026-12-16; units percent; the paper used the 2015 release

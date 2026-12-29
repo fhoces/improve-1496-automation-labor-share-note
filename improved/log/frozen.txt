@@ -1,0 +1,49 @@
+Frozen note, study 1496 (Prettner, "The implications of automation for economic growth and the labor share", Hohenheim Discussion Paper 18-2016; journal note Macroeconomic Dynamics 2019, not opened)
+Clock (from the command date): Mon Dec 28 20:19:48 PST 2026
+
+MAIN NUMBER AND PLACE
+- the paper states a decline of the labor share of around 5.5 percentage points (quotation shortened in this public copy) since the early 1970s (Section 3, page 7 of the discussion paper, last paragraph; repeated in Section 4). Model: equation (9), labor share = (1 - alpha) * L / (L + P).
+- Journal note (2019): "automation explains around 14% of the observed decline of the labor share ... in the United States". Not reachable: the note's text could not be opened. Not a target here.
+
+MATCH RULE (in full)
+Within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a wrong variant or "no effect", it must round to the printed digits. Both conditions hold together. 5.5 has two digits: our number must lie in [5.28, 5.72] AND round to 5.5 at one decimal (so in [5.45, 5.55)).
+A side number that misses while the main number matches keeps the level and is reported as a miss.
+
+INPUTS, WITH ADDRESS AND RELEASE
+- alpha = 0.3 (printed, Section 3, page 6).
+- theta = P / (K + P) = 0.0225, the share of industrial robots in the total capital stock of advanced economies in 2007 (printed, Section 3 page 7, cited to Graetz and Michaels 2015, CEPR DP 10477). Input as printed.
+- P close to zero in the early 1970s (printed assumption, same paragraph): labor share then = 1 - alpha.
+- delta = 0.04 (printed, page 6). n = 0.009 (printed, page 7, "n = 0.009"), stated as the geometric average of US population growth 2000 to 2013 from World Bank (2015).
+- s = average US gross domestic investment rate 2000 to 2013 (page 6), World Bank (2015). NOT printed. Source: World Bank WDI, indicator NE.GDI.TOTL.ZS (Gross capital formation, percent of GDP), United States, 2000 to 2013, through the public API. Population growth: SP.POP.GROW (annual percent). The paper used the 2015 release; the API serves the current release (vintage noted in SOURCES.tsv). Units: percent; divided by 100.
+- sm = 0.7 (printed, page 6, "such that the effects of automation become visible in the graphs").
+
+THE MISSING STEP (why the level cannot pass 4)
+Equation (9) needs P/L (or P/(L+P)). The paper gives P/(K+P). Going from one to the other needs K/L (or K/(L+P)) in the model's units (A = 1). The paper prints no such value and does not say how it was obtained. No source the paper cites gives it directly (WDI has no capital stock). So the conversion is a named switch, kappa_route, in code/settings.json:
+- "given": kappa = K/(L+P) supplied by the user (any number).
+- "solow_pre" (MAIN RUN, chosen before any result): kappa at the steady state of the standard Solow model before automation, the model the paper extends (Section 2), with all investment in traditional capital: kappa = (s / (n + delta))^(1/(1-alpha)), s from WDI, n = 0.009 printed, delta = 0.04. Why: P was near zero until recently and theta is small in 2007, so the economy is close to its pre-automation state; it uses only the paper's own parameters and its own cited data source.
+- "solow_sm": same with s * sm in place of s (sm = 0.7), a side run.
+Then: P/(L+P) = theta/(1-theta) * kappa, labor share decline in points = 100 * (1-alpha) * P/(L+P). (Derivation: P = theta/(1-theta) * K = theta/(1-theta) * kappa * (L+P).)
+The level is 4 whatever the result of "solow_pre": the route is a choice of ours for a step the paper leaves unstated, so a match would not show the paper's own computation and a miss would not show an error. Marks: "our code; the ratio of traditional capital to labor is a switch of ours, not the paper's".
+
+LEVEL CLAIMED IN ADVANCE: 4.
+
+WHAT I HAD ALREADY SEEN OF THE RESULT (before this note)
+Before writing this note I worked out by hand, from the printed numbers and a guessed s of about 0.20: with kappa defined as K/L at the pre-automation Solow steady state the decline is about 10 points; with s * sm about 6.5 points; with kappa = K/(L+P) about 12 points. I also saw that a decline of 5.5 points needs P/L of about 0.085, that is K/L of about 3.7: this backward-solved value is a DIAGNOSTIC only, it is never a setting, and it is marked so in out/.
+The main run above was chosen as the one closest to the model's own equations (eq. 4 writes capital accumulation in terms of K/(L+P)), not by its result.
+
+CHECKS (out/checks.txt)
+1. n from WDI, geometric average of SP.POP.GROW 2000 to 2013 (as a growth factor), against printed 0.009: must round to 0.009 at three decimals and be within 4 percent. A check of a data step on a value the paper prints.
+2. Main: decline under "solow_pre" against 5.5 (match rule above). Expected: miss (seen by hand).
+3. Side: decline under "solow_sm" against 5.5, reported.
+4. Formula tests (test/): theta = 0 gives 0 decline; a worked case by hand (theta = 0.0225, kappa = 1: P/(L+P) = 0.023018, decline = 1.6113 points).
+
+TESTS THAT MUST FAIL (planted errors, test/)
+- P/(L+P) taken as theta itself (robot share of capital read as robot share of labor).
+- (alpha) in place of (1 - alpha) in equation (9).
+- population growth in percent not divided by 100 (n check must fail).
+- s taken from the wrong years (1960 to 2013) is reported as a variant; it is not a test that must fail, because s is not printed.
+
+OPEN CHOICES NOT SETTLED BY THE PAPER (out/choices.tsv)
+- kappa route (above). - WDI release (current, not 2015). - Geometric average of n: product of (1 + g/100) over 2000 to 2013, to the power 1/14, minus 1. - s: arithmetic mean of the 14 annual rates.
+
+Added after the second check (28 December 2026): the level is 5, not the 4 claimed above, by the Improvement lead's precedents (5, 509, 44, 265) for a chain from public data and printed inputs with our choice for an unstated parameter that misses. The 4 above is the builder's reading. Nothing else above changed.

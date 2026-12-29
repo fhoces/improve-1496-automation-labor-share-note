@@ -1,0 +1,10 @@
+{
+  "alpha": {"value": 0.3, "place": "Section 3, page 6: elasticity of output with respect to traditional capital (printed)"},
+  "theta": {"value": 0.0225, "place": "Section 3, page 7: robots as a share of the total capital stock, advanced economies, 2007, cited to Graetz and Michaels (2015) (printed)"},
+  "delta": {"value": 0.04, "place": "Section 3, page 6: depreciation (printed)"},
+  "n_printed": {"value": 0.009, "place": "Section 3, page 7: US population growth, geometric average 2000 to 2013 (printed); used in the kappa routes"},
+  "sm": {"value": 0.7, "place": "Section 3, page 6: share of investment in traditional capital (printed, chosen for the graphs)"},
+  "years": {"value": [2000, 2013], "place": "Section 3, page 6: averages over 2000 to 2013"},
+  "kappa_route": {"value": "solow_pre", "options": ["given", "solow_pre", "solow_sm"], "place": "not in the paper: the ratio of traditional capital to labor needed to go from the robot share of capital to equation (9) is not printed; our switch"},
+  "kappa_given": {"value": null, "place": "used only when kappa_route is given: K/(L+P) in model units (A = 1), supplied by the user"}
+}
